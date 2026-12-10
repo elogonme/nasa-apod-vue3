@@ -83,9 +83,16 @@ onMounted(() => {
 .date {
   position: absolute;
   top: 15px;
-  left: 10px;
+  left: 18px;
   z-index: 1;
   color: white;
+  /* dark pill so the date stays readable on bright pictures */
+  background: rgba(0, 0, 0, 0.55);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 .loader {
   position: absolute;

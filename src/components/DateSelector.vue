@@ -63,7 +63,7 @@ const incrementDate = () => {
   height: 32px;
   /* mobile browsers give date inputs a wide intrinsic width; let it shrink */
   min-width: 0;
-  flex: 0 1 11rem;
+  flex: 0 1 9rem;
   text-align: center;
 }
 </style>
