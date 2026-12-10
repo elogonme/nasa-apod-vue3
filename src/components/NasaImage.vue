@@ -1,10 +1,13 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { storeToRefs } from "pinia";
+import { useLocale } from "vuetify";
 import { useNasaImage } from "../stores/nasaImage";
 
+const { t } = useLocale();
 const store = useNasaImage();
-const { image, description, title, date, hdurl } = storeToRefs(store);
+const { image, description, title, date, hdurl, mediaType, permalink } =
+  storeToRefs(store);
 const dialog = ref(false);
 const loadingImage = ref(false);
 const showHd = () => {
@@ -30,6 +33,17 @@ onMounted(() => {
         @click="showHd"
       />
     </v-row>
+    <v-btn
+      v-if="mediaType === 'video' && permalink"
+      :href="permalink"
+      target="_blank"
+      rel="noopener noreferrer"
+      color="primary"
+      prepend-icon="mdi-play-circle"
+      class="my-2"
+    >
+      {{ t("component.nasa_image.watch_video") }}
+    </v-btn>
     <p class="description">{{ description }}</p>
   </v-container>
   <v-dialog v-model="dialog" height="85vh">

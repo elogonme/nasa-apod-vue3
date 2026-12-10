@@ -4,3 +4,4 @@ views.app.home,Home,Accueil
 views.app.about,About,À propos de
 views.home_view.nasa_daily,NASA Daily Picture,Image quotidienne de la NASA
 component.date_selector.select_date,Select date,Sélectionner une date
+component.nasa_image.watch_video,Watch video,Regarder la vidéo
