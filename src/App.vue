@@ -20,7 +20,8 @@ const changeLocale = () => {
 <template>
   <v-container>
     <!-- <p>{{ $t("views.app.hello_world") }}</p> -->
-    <nav>
+    <!-- Flex instead of floats: uncleared floats squeezed the page column on mobile -->
+    <nav class="d-flex align-center">
       <v-icon icon="mdi-home-outline" />
       <RouterLink to="/" class="nav-link">{{
         $t("views.app.home")
@@ -29,17 +30,12 @@ const changeLocale = () => {
       <RouterLink to="/about" class="nav-link">{{
         $t("views.app.about")
       }}</RouterLink>
-      <v-btn
-        flat
-        text
-        size="sm"
-        class="float-right mx-2"
-        @click="switchDarkMode"
-      >
-        <v-icon icon="mdi-theme-light-dark"></v-icon>
-      </v-btn>
-      <v-btn flat text size="sm" class="float-right mx-2" @click="changeLocale">
+      <v-spacer />
+      <v-btn flat text size="sm" class="mx-2" @click="changeLocale">
         {{ current === "fr" ? "en" : "fr" }}
+      </v-btn>
+      <v-btn flat text size="sm" class="mx-2" @click="switchDarkMode">
+        <v-icon icon="mdi-theme-light-dark"></v-icon>
       </v-btn>
     </nav>
     <v-row justify="center">

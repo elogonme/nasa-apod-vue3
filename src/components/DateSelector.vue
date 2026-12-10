@@ -36,16 +36,16 @@ const incrementDate = () => {
 
 <template>
   <h3>{{ t("component.date_selector.select_date") }}</h3>
-  <form>
+  <form class="d-flex align-center justify-center">
     <v-btn
-      class="mx-4"
+      class="mx-2"
       icon="mdi-chevron-left"
       small
       @click.prevent="decrementDate"
     ></v-btn>
     <input class="date-picker" type="date" v-model="dateToGet" />
     <v-btn
-      class="mx-4"
+      class="mx-2"
       icon="mdi-chevron-right"
       small
       @click.prevent="incrementDate"
@@ -61,5 +61,9 @@ const incrementDate = () => {
 }
 .date-picker {
   height: 32px;
+  /* mobile browsers give date inputs a wide intrinsic width; let it shrink */
+  min-width: 0;
+  flex: 0 1 11rem;
+  text-align: center;
 }
 </style>

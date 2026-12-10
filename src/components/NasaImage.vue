@@ -21,7 +21,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-container>
+  <v-container class="px-0">
     <h3>{{ title }}</h3>
     <v-row no-gutters justify="center" class="img-row">
       <div class="date">{{ date }}</div>
